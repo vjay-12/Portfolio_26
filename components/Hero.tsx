@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ArrowRight, Download, Briefcase, Brain, MapPin, Code2 } from "lucide-react";
+import { ArrowRight, Download, Briefcase, Brain, MapPin, UserCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 
@@ -13,7 +13,7 @@ export default function Hero() {
     <Briefcase key="0" className="w-5 h-5 text-violet-400" />,
     <Brain key="1" className="w-5 h-5 text-violet-400" />,
     <MapPin key="2" className="w-5 h-5 text-violet-400" />,
-    <Code2 key="3" className="w-5 h-5 text-violet-400" />,
+    <UserCheck key="3" className="w-5 h-5 text-violet-400" />,
   ];
 
   const containerVariants = {
@@ -68,13 +68,6 @@ export default function Hero() {
                   priority
                 />
               </div>
-            </div>
-            {/* Status Badge */}
-            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 glass-panel px-3 py-1 rounded-full border border-green-500/30 flex items-center gap-1.5 shadow-lg shadow-black/40">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-[10px] font-semibold text-green-400 tracking-wider uppercase whitespace-nowrap">
-                Available for hire
-              </span>
             </div>
           </motion.div>
 

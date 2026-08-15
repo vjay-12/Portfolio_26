@@ -12,9 +12,24 @@ const GithubIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 );
 
+const renderDescription = (text: string) => {
+  if (!text) return null;
+  const parts = text.split(/\*\*([\s\S]*?)\*\*/g);
+  return parts.map((part, index) => {
+    if (index % 2 === 1) {
+      return (
+        <strong key={index} className="text-white font-semibold">
+          {part}
+        </strong>
+      );
+    }
+    return part;
+  });
+};
+
 export default function Projects() {
   const { projects } = portfolioData;
-  const featuredProject = projects.find((p) => p.featured);
+  const featuredProjects = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
 
   return (
@@ -44,20 +59,21 @@ export default function Projects() {
           </a>
         </div>
 
-        {/* Featured Project */}
-        {featuredProject && (
+        {/* Featured Projects */}
+        {featuredProjects.map((project, idx) => (
           <motion.div
+            key={project.title}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, delay: idx * 0.1 }}
             className="glass-panel rounded-3xl overflow-hidden border border-white/5 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 lg:p-8 hover:border-violet-500/20 transition-all duration-300"
           >
             {/* Image Box */}
             <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto lg:h-[350px] rounded-2xl overflow-hidden bg-[#0b0a12] border border-white/5 shadow-2xl">
               <Image
-                src={featuredProject.image}
-                alt={featuredProject.title}
+                src={project.image}
+                alt={project.title}
                 fill
                 className="object-cover hover:scale-105 transition-transform duration-500"
               />
@@ -70,15 +86,15 @@ export default function Projects() {
                 Featured Work
               </span>
               <h3 className="text-2xl lg:text-3xl font-extrabold text-white mb-4 tracking-tight leading-tight">
-                {featuredProject.title}
+                {project.title}
               </h3>
-              <p className="text-gray-400 text-sm lg:text-base leading-relaxed mb-6">
-                {featuredProject.description}
+              <p className="whitespace-pre-line text-gray-400 text-sm lg:text-base leading-relaxed mb-6">
+                {renderDescription(project.description)}
               </p>
 
               {/* Tags */}
               <div className="flex flex-wrap gap-2 mb-8">
-                {featuredProject.tags.map((tag) => (
+                {project.tags.map((tag) => (
                   <span
                     key={tag}
                     className="px-3 py-1 rounded-full text-xs font-semibold bg-violet-600/10 border border-violet-500/20 text-violet-300"
@@ -89,25 +105,41 @@ export default function Projects() {
               </div>
 
               {/* Action Links */}
-              <div className="flex items-center gap-6 mt-auto">
-                <a
-                  href={featuredProject.liveUrl}
-                  className="flex items-center gap-1.5 text-sm font-semibold text-violet-400 hover:text-violet-300 transition-colors"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  Live Demo
-                </a>
-                <a
-                  href={featuredProject.githubUrl}
-                  className="flex items-center gap-1.5 text-sm font-semibold text-gray-400 hover:text-white transition-colors"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  Source Code
-                </a>
-              </div>
+              {(project.liveUrl || project.githubUrl) ? (
+                <div className="flex items-center gap-6 mt-auto">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-sm font-semibold text-violet-400 hover:text-violet-300 transition-colors"
+                    >
+                      <ExternalLink className="w-4 h-4" />
+                      {project.liveUrlLabel || "Live Demo"}
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 text-sm font-semibold text-gray-400 hover:text-white transition-colors"
+                    >
+                      <GithubIcon className="w-4 h-4" />
+                      Source Code
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center gap-4 mt-auto">
+                  <span className="text-xs font-semibold text-gray-500 tracking-wider uppercase bg-white/[0.02] border border-white/[0.05] px-2.5 py-1 rounded-md">
+                    Enterprise Project
+                  </span>
+                </div>
+              )}
             </div>
           </motion.div>
-        )}
+        ))}
 
         {/* Other Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -148,27 +180,43 @@ export default function Projects() {
                 <h3 className="text-lg font-bold text-white mb-2 group-hover:text-violet-300 transition-colors tracking-wide">
                   {project.title}
                 </h3>
-                <p className="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
-                  {project.description}
+                <p className="whitespace-pre-line text-gray-400 text-xs sm:text-sm leading-relaxed mb-6">
+                  {renderDescription(project.description)}
                 </p>
 
                 {/* Links */}
-                <div className="flex items-center gap-4 mt-auto pt-4 border-t border-white/5">
-                  <a
-                    href={project.liveUrl}
-                    className="flex items-center gap-1 text-xs font-semibold text-violet-400 hover:text-violet-300 transition-colors"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    Demo
-                  </a>
-                  <a
-                    href={project.githubUrl}
-                    className="flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-white transition-colors"
-                  >
-                    <GithubIcon className="w-3.5 h-3.5" />
-                    Code
-                  </a>
-                </div>
+                {(project.liveUrl || project.githubUrl) ? (
+                  <div className="flex items-center gap-4 mt-auto pt-4 border-t border-white/5">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-xs font-semibold text-violet-400 hover:text-violet-300 transition-colors"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        {project.liveUrlLabel || "Demo"}
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-1 text-xs font-semibold text-gray-500 hover:text-white transition-colors"
+                      >
+                        <GithubIcon className="w-3.5 h-3.5" />
+                        Code
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-4 mt-auto pt-4 border-t border-white/5">
+                    <span className="text-[10px] font-bold text-gray-500 tracking-wider uppercase bg-white/[0.02] border border-white/[0.05] px-2 py-0.5 rounded-md">
+                      Enterprise Project
+                    </span>
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}

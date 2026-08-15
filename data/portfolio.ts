@@ -23,6 +23,7 @@ export interface Project {
   image: string;
   tags: string[];
   liveUrl?: string;
+  liveUrlLabel?: string;
   githubUrl?: string;
   featured?: boolean;
 }
@@ -65,8 +66,8 @@ export interface PortfolioData {
 
 export const portfolioData: PortfolioData = {
   name: "Vijay B",
-  title: "AI & Machine Learning Specialist | Data Scientist",
-  subtitle: "Integrated M.Tech in Data Science graduate from VIT. Engineer - R&D at Ninestars, designing agentic AI systems, RAG pipelines, computer vision tools, and robust backend services.",
+  title: "AI & Machine Learning Specialist | Software Developer",
+  subtitle: "Integrated M.Tech in Data Science graduate from VIT. Worked as a Software Developer at Ninestars R&D, designing agentic AI systems, RAG pipelines, and robust backend services, and at BOSCH in the Computer Vision team.",
   email: "vijaybaskaran1212@gmail.com",
   location: "Vellore, Tamilnadu",
   socials: {
@@ -76,10 +77,10 @@ export const portfolioData: PortfolioData = {
     medium: "https://www.hackerrank.com/vijay_b12"
   },
   stats: [
-    { label: "Experience", value: "1+ Year" },
-    { label: "Focus", value: "AI & CV" },
+    { label: "Experience", value: "2+ Years" },
+    { label: "Focus", value: "AI & DEV" },
     { label: "Based in", value: "India" },
-    { label: "Research", value: "1 Pub" }
+    { label: "Availability", value: "Open to Work" }
   ],
   competencies: [
     {
@@ -141,8 +142,13 @@ export const portfolioData: PortfolioData = {
       description: "A compliance management platform built using Python, Django, and REST APIs, enabling compliance creation, workflow automation, and scalable backend services. Implemented LMS and PMS modules with audit trails, role-based access control, and reporting systems to ensure regulatory compliance.",
       image: "/images/neuroflow.png",
       tags: ["Python", "Django", "REST APIs", "RBAC"],
-      liveUrl: "https://github.com/vijayb-12",
-      githubUrl: "https://github.com/vijayb-12",
+      featured: true
+    },
+    {
+      title: "AOTM ProofX - Automated Proofreading Platform",
+      description: "AOTM ProofX is an automated document, artwork, and packaging proofreading platform. I built the complete backend — a modular Django architecture handling project and connector management (SFTP, AWS S3), job orchestration with version control and automated report generation, and a real-time WebSocket-based chatbot infrastructure for comparison recommendations. It also includes a granular role-based access control system spanning organizations, teams, and users, enabling secure client onboarding and permission management across tenants.",
+      image: "/images/deepscribe.png",
+      tags: ["Django", "Django REST Framework", "Django Channels", "Daphne", "Celery", "PostgreSQL", "Redis", "MinIO", "Docker"],
       featured: true
     },
     {
@@ -184,6 +190,14 @@ export const portfolioData: PortfolioData = {
       tags: ["Machine Learning", "Random Forest", "Flask", "Pandas"],
       liveUrl: "https://github.com/vijayb-12",
       githubUrl: "https://github.com/vijayb-12"
+    },
+    {
+      title: "Recommender Systems for Personalized Business Marketing (Research)",
+      description: "Co-authored a research chapter titled 'Recommender Systems for Personalized Business Marketing: Employing Artificial Intelligence and Business Intelligence in Machine Learning Techniques' (published Dec 2023), exploring ML-driven personalization algorithms.",
+      image: "/images/sentix.png",
+      tags: ["Recommender Systems", "Machine Learning", "Artificial Intelligence", "Research"],
+      liveUrl: "https://www.researchgate.net/publication/376274478_Recommender_Systems_for_Personalized_Business_Marketing_Employing_Artificial_Intelligence_and_Business_Intelligence_in_Machine_Learning_Techniques",
+      liveUrlLabel: "Research Paper"
     }
   ],
   education: [
@@ -193,7 +207,6 @@ export const portfolioData: PortfolioData = {
       institution: "Vellore Institute of Technology",
       period: "2020 - 2025",
       details: {
-        gpa: "7.60 / 10",
         focus: "Data Science, Machine Learning, Computer Vision, Natural Language Processing"
       }
     }
